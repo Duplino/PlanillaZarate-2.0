@@ -1,0 +1,117 @@
+{
+    "params":{
+        "data": "planeadores",
+        "hash": "a1b2c3d4e5f6g7h8i9j0",
+        "lastUpdated": "2025-08-19T12:00:00Z"
+    },
+    "planeadores": [
+        {
+            "id": 1,
+            "matricula": "LV-ABC",
+            "matriculaDeportiva": null,
+            "marca": "Schleicher",
+            "modelo": "ASK 21",
+            "dobleComando": true,
+            "activo": true
+        },
+        {
+            "id": 2,
+            "matricula": "LV-DEF",
+            "matriculaDeportiva": null,
+            "marca": "DG Flugzeugbau",
+            "modelo": "DG 1000",
+            "dobleComando": true,
+            "activo": true
+        },
+        {
+            "id": 3,
+            "matricula": "LV-GHI",
+            "matriculaDeportiva": null,
+            "marca": "LET",
+            "modelo": "Blanik L-13",
+            "dobleComando": true,
+            "activo": true
+        },
+        {
+            "id": 4,
+            "matricula": "LV-JKL",
+            "matriculaDeportiva": null,
+            "marca": "Schleicher",
+            "modelo": "Ka 8",
+            "dobleComando": false,
+            "activo": true
+        },
+        {
+            "id": 5,
+            "matricula": "LV-MNO",
+            "matriculaDeportiva": null,
+            "marca": "Schempp-Hirth",
+            "modelo": "Discus 2c",
+            "dobleComando": false,
+            "activo": true
+        },
+        {
+            "id": 6,
+            "matricula": "LV-PQR",
+            "matriculaDeportiva": "ZA",
+            "marca": "Rolladen-Schneider",
+            "modelo": "LS4",
+            "dobleComando": false,
+            "activo": true
+        },
+        {
+            "id": 7,
+            "matricula": "LV-STU",
+            "matriculaDeportiva": "ZB",
+            "marca": "Alexander Schleicher",
+            "modelo": "ASW 19",
+            "dobleComando": false,
+            "activo": true
+        },
+        {
+            "id": 8,
+            "matricula": "LV-VWX",
+            "matriculaDeportiva": "ZC",
+            "marca": "Schempp-Hirth",
+            "modelo": "Cirrus",
+            "dobleComando": false,
+            "activo": true
+        },
+        {
+            "id": 9,
+            "matricula": "LV-YZA",
+            "matriculaDeportiva": "ZD",
+            "marca": "Grob",
+            "modelo": "G 102 Astir CS",
+            "dobleComando": false,
+            "activo": true
+        },
+        {
+            "id": 10,
+            "matricula": "LV-BCD",
+            "matriculaDeportiva": null,
+            "marca": "Schleicher",
+            "modelo": "ASK 23",
+            "dobleComando": true,
+            "activo": false
+        },
+        {
+            "id": 11,
+            "matricula": "LV-EFG",
+            "matriculaDeportiva": null,
+            "marca": "PZL Bielsko",
+            "modelo": "SZD-50-3 Puchacz",
+            "dobleComando": true,
+            "activo": true
+        },
+        {
+            "id": 12,
+            "matricula": "LV-HIJ",
+            "matriculaDeportiva": null,
+            "marca": "Schempp-Hirth",
+            "modelo": "Duo Discus",
+            "dobleComando": true,
+            "activo": true
+        }
+    ]
+}

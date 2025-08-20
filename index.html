@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Vuelos - Club de Planeadores</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="bg-primary text-white p-3 mb-4">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h1 class="h3 mb-0"><i class="bi bi-airplane"></i> Sistema de Vuelos - Club de Planeadores</h1>
+                </div>
+                <div class="col-auto d-flex align-items-center gap-3">
+                    <span id="currentTime" class="badge bg-light text-dark fs-6"></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="row">
+            <!-- Panel izquierdo - Vuelos Activos -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0"><i class="bi bi-list-ul"></i> Vuelos Activos</h4>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalBusqueda" title="Buscar en vuelos activos">
+                                <i class="bi bi-search"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalConfiguracion" title="Configuración de Display">
+                                <i class="bi bi-gear"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="vuelosActivos" class="row g-3">
+                            <div class="col-12">
+                                <div class="alert alert-info text-center">
+                                    <i class="bi bi-info-circle"></i>
+                                    No hay vuelos activos en este momento
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel derecho - Creador de Vuelos -->
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Crear Vuelo</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCrearVuelo">
+                            <!-- Selección de Piloto -->
+                            <div class="mb-3 input-with-suggestions">
+                                <label for="inputPiloto" class="form-label">
+                                    <i class="bi bi-person"></i> Piloto
+                                </label>
+                                <input type="text" class="form-control" id="inputPiloto" 
+                                       placeholder="Buscar piloto..." 
+                                       autocomplete="off" required>
+                                <div id="pilotoSuggestions" class="dropdown-menu w-100 suggestions-dropdown"></div>
+                            </div>
+
+                            <!-- Selección de Tema -->
+                            <div class="mb-3">
+                                <label for="selectTema" class="form-label">
+                                    <i class="bi bi-book"></i> Tema
+                                </label>
+                                <select class="form-select" id="selectTema" required>
+                                    <option value="">Seleccionar tema...</option>
+                                    <option value="IADC">IADC - Instrucción Avanzada Doble Comando</option>
+                                    <option value="IAVS">IAVS - Instrucción Avanzada Vuelo Solo</option>
+                                    <option value="ADAP">ADAP - Adaptación</option>
+                                    <option value="READ">READ - Readaptación</option>
+                                    <option value="ENT">ENT - Entrenamiento</option>
+                                    <option value="DEP">DEP - Deportivo</option>
+                                    <option value="EXA">EXA - Examen</option>
+                                    <option value="ACRO">ACRO - Acrobacia</option>
+                                    <option value="BAU">BAU - Bautismo</option>
+                                </select>
+                            </div>
+
+                            <!-- Selección de Instructor (solo para IADC, IAVS, ADAP, READ) -->
+                            <div class="mb-3 input-with-suggestions d-none" id="divInstructor">
+                                <label for="inputInstructor" class="form-label">
+                                    <i class="bi bi-mortarboard"></i> Instructor
+                                </label>
+                                <input type="text" class="form-control" id="inputInstructor" 
+                                       placeholder="Buscar instructor..." 
+                                       autocomplete="off">
+                                <div id="instructorSuggestions" class="dropdown-menu w-100 suggestions-dropdown"></div>
+                            </div>
+
+                            <!-- Selección de Planeador -->
+                            <div class="mb-3">
+                                <label for="selectPlaneador" class="form-label">
+                                    <i class="bi bi-airplane-engines"></i> Planeador
+                                </label>
+                                <select class="form-select" id="selectPlaneador" required>
+                                    <option value="">Seleccionar planeador...</option>
+                                    <!-- Las opciones se cargan dinámicamente desde JavaScript -->
+                                </select>
+                            </div>
+
+                            <!-- Selección de Avión Remolcador -->
+                            <div class="mb-3">
+                                <label for="selectRemolcador" class="form-label">
+                                    <i class="bi bi-airplane"></i> Avión Remolcador
+                                </label>
+                                <select class="form-select" id="selectRemolcador" required>
+                                    <option value="">Seleccionar remolcador...</option>
+                                    <option value="LV-XYZ">LV-XYZ - Piper Super Cub</option>
+                                    <option value="LV-UVW">LV-UVW - Cessna 150</option>
+                                    <option value="LV-RST">LV-RST - Citabria</option>
+                                </select>
+                            </div>
+
+                            <!-- Selección de Piloto Remolcador -->
+                            <div class="mb-3 input-with-suggestions">
+                                <label for="inputPilotoRemolcador" class="form-label">
+                                    <i class="bi bi-person-badge"></i> Piloto Remolcador
+                                </label>
+                                <input type="text" class="form-control" id="inputPilotoRemolcador" 
+                                       placeholder="Buscar piloto remolcador..." 
+                                       autocomplete="off" required>
+                                <div id="pilotoRemolcadorSuggestions" class="dropdown-menu w-100 suggestions-dropdown"></div>
+                            </div>
+
+                            <!-- Botones de Creación -->
+                            <div class="d-grid gap-2">
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-success" id="btnCrearVuelo">
+                                        <i class="bi bi-plus-lg"></i> Crear Vuelo
+                                    </button>
+                                    <button type="button" class="btn btn-success dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown">
+                                        <span class="visually-hidden">Toggle Dropdown</span>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" id="btnCrearYDespegar">
+                                            <i class="bi bi-arrow-up-circle"></i> Crear y Despegar
+                                        </a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="#" id="btnCrearCompleto">
+                                            <i class="bi bi-check-circle"></i> Crear vuelo ya terminado
+                                        </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para configuración de display -->
+    <div class="modal fade" id="modalConfiguracion" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-gear"></i> Configuración de Display
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Cerrar modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Ordenamiento -->
+                    <div class="mb-4">
+                        <label for="selectOrdenamiento" class="form-label">
+                            <i class="bi bi-sort-down"></i> Ordenar por
+                        </label>
+                        <div class="row">
+                            <div class="col-8">
+                                <select class="form-select" id="selectOrdenamiento">
+                                    <option value="hora">Hora de creación</option>
+                                    <option value="despegue">Hora de despegue</option>
+                                    <option value="estado">Estado del vuelo</option>
+                                    <option value="piloto">Nombre del piloto</option>
+                                    <option value="planeador">Matrícula del planeador</option>
+                                    <option value="tema">Tema del vuelo</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="ordenDireccion" id="ordenDesc" value="desc" checked title="Orden descendente">
+                                    <label class="btn btn-outline-secondary" for="ordenDesc">
+                                        <i class="bi bi-sort-down"></i>
+                                    </label>
+                                    <input type="radio" class="btn-check" name="ordenDireccion" id="ordenAsc" value="asc" title="Orden ascendente">
+                                    <label class="btn btn-outline-secondary" for="ordenAsc">
+                                        <i class="bi bi-sort-up"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modo de vista -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="bi bi-layout-text-sidebar"></i> Modo de vista
+                        </label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="modoVista" id="vistaTarjetas" value="tarjetas" title="Vista en tarjetas grandes">
+                            <label class="btn btn-outline-primary" for="vistaTarjetas">
+                                <i class="bi bi-card-text"></i> Tarjetas
+                            </label>
+                            <input type="radio" class="btn-check" name="modoVista" id="vistaCompacta" value="compacta" checked title="Vista compacta">
+                            <label class="btn btn-outline-primary" for="vistaCompacta">
+                                <i class="bi bi-list-ul"></i> Compacta
+                            </label>
+                            <input type="radio" class="btn-check" name="modoVista" id="vistaTabla" value="tabla" title="Vista en tabla">
+                            <label class="btn btn-outline-primary" for="vistaTabla">
+                                <i class="bi bi-table"></i> Tabla
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filtros por estado -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-funnel"></i> Filtrar por estado
+                        </label>
+                        <div class="row g-3">
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="filterCreado" value="CREADO" checked>
+                                    <label class="form-check-label" for="filterCreado">
+                                        <span class="badge bg-primary">Creado</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="filterDespegado" value="DESPEGADO" checked>
+                                    <label class="form-check-label" for="filterDespegado">
+                                        <span class="badge bg-success">Despegado</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="filterCortado" value="CORTADO" checked>
+                                    <label class="form-check-label" for="filterCortado">
+                                        <span class="badge bg-warning">Cortado</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="filterAterrizajeR" value="ATERRIZAJE_REMOLCADOR" checked>
+                                    <label class="form-check-label" for="filterAterrizajeR">
+                                        <span class="badge bg-warning">Aterr. R</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="filterAterrizajeP" value="ATERRIZAJE_PLANEADOR" checked>
+                                    <label class="form-check-label" for="filterAterrizajeP">
+                                        <span class="badge bg-danger">Aterr. P</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="filterCompletado" value="COMPLETADO">
+                                    <label class="form-check-label" for="filterCompletado">
+                                        <span class="badge bg-secondary">Completado</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para búsqueda en vuelos activos -->
+    <div class="modal fade" id="modalBusqueda" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-search"></i> Buscar en Vuelos Activos
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Cerrar modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Busque solo en vuelos activos (despegados, cortados, con aterrizajes). Los vuelos creados y completados no se incluyen en la búsqueda.
+                    </div>
+                    
+                    <!-- Tipo de búsqueda -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="bi bi-funnel"></i> Buscar por:
+                        </label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="tipoBusqueda" id="buscarPiloto" value="piloto" checked>
+                            <label class="btn btn-outline-primary" for="buscarPiloto">
+                                <i class="bi bi-person"></i> Piloto
+                            </label>
+                            <input type="radio" class="btn-check" name="tipoBusqueda" id="buscarPlaneador" value="planeador">
+                            <label class="btn btn-outline-primary" for="buscarPlaneador">
+                                <i class="bi bi-airplane-engines"></i> Planeador
+                            </label>
+                            <input type="radio" class="btn-check" name="tipoBusqueda" id="buscarRemolcador" value="remolcador">
+                            <label class="btn btn-outline-primary" for="buscarRemolcador">
+                                <i class="bi bi-airplane"></i> Remolcador
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Campo de búsqueda -->
+                    <div class="mb-3">
+                        <label for="inputBusqueda" class="form-label">
+                            <i class="bi bi-search"></i> Término de búsqueda:
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="inputBusqueda" 
+                               placeholder="Escriba para buscar..." 
+                               autocomplete="off">
+                        <div class="form-text">La búsqueda es en tiempo real y no distingue mayúsculas/minúsculas</div>
+                    </div>
+                    
+                    <!-- Resultados -->
+                    <div id="resultadosBusqueda" class="mt-4">
+                        <div class="text-muted text-center py-3">
+                            <i class="bi bi-search"></i>
+                            <p class="mb-0 mt-2">Escriba algo para comenzar la búsqueda</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-danger" id="btnLimpiarBusqueda">
+                        <i class="bi bi-x-circle"></i> Limpiar Búsqueda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para crear vuelo completo -->
+    <div class="modal fade" id="modalVueloCompleto" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-check-circle"></i> Crear Vuelo ya Terminado
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Cerrar modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Complete todos los horarios del vuelo. Los campos marcados con * son obligatorios.
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Columna izquierda - Horarios -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">
+                                <i class="bi bi-clock"></i> Horarios del Vuelo
+                            </h6>
+                            
+                            <div class="mb-3">
+                                <label for="horaCreacion" class="form-label">
+                                    <i class="bi bi-plus-circle"></i> Hora de Creación *
+                                </label>
+                                <input type="time" class="form-control" id="horaCreacion" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="horaDespegue" class="form-label">
+                                    <i class="bi bi-arrow-up"></i> Hora de Despegue *
+                                </label>
+                                <input type="time" class="form-control" id="horaDespegue" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="horaCorte" class="form-label">
+                                    <i class="bi bi-scissors"></i> Hora de Corte *
+                                </label>
+                                <input type="time" class="form-control" id="horaCorte" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="horaAterrizajeRemolcador" class="form-label">
+                                    <i class="bi bi-arrow-down"></i> Aterrizaje Remolcador *
+                                </label>
+                                <input type="time" class="form-control" id="horaAterrizajeRemolcador" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="horaAterrizajePlaneador" class="form-label">
+                                    <i class="bi bi-arrow-down-circle"></i> Aterrizaje Planeador *
+                                </label>
+                                <input type="time" class="form-control" id="horaAterrizajePlaneador" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Columna derecha - Datos del vuelo -->
+                        <div class="col-md-6">
+                            <h6 class="text-success mb-3">
+                                <i class="bi bi-info-circle"></i> Datos del Vuelo
+                            </h6>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Piloto:</label>
+                                <div class="form-control-plaintext" id="pilotoCompleto">-</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Tema:</label>
+                                <div class="form-control-plaintext" id="temaCompleto">-</div>
+                            </div>
+                            
+                            <div class="mb-3 d-none" id="instructorCompletoDiv">
+                                <label class="form-label">Instructor:</label>
+                                <div class="form-control-plaintext" id="instructorCompleto">-</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Planeador:</label>
+                                <div class="form-control-plaintext" id="planeadorCompleto">-</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Remolcador:</label>
+                                <div class="form-control-plaintext" id="remolcadorCompleto">-</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Piloto Remolcador:</label>
+                                <div class="form-control-plaintext" id="pilotoRemolcadorCompleto">-</div>
+                            </div>
+                            
+                            <!-- Duración calculada -->
+                            <div class="alert alert-success mt-3 d-none" id="duracionInfo">
+                                <h6 class="mb-2">
+                                    <i class="bi bi-stopwatch"></i> Duración del Vuelo:
+                                </h6>
+                                <div id="duracionTexto"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="btnConfirmarVueloCompleto">
+                        <i class="bi bi-check-circle"></i> Crear Vuelo Terminado
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para establecer horario manualmente -->
+    <div class="modal fade" id="modalHorario" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-clock"></i> Establecer Horario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Cerrar modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="inputHorario" class="form-label">Horario:</label>
+                        <input type="time" class="form-control" id="inputHorario">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmarHorario">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

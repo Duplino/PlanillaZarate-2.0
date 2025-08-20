@@ -1,0 +1,886 @@
+/* Estilos personalizados para el Sistema de Vuelos */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    border-bottom: none;
+}
+
+.vuelo-card {
+    border-left: 4px solid #007bff;
+    transition: all 0.3s ease;
+}
+
+.vuelo-card.estado-despegado {
+    border-left-color: #28a745;
+}
+
+.vuelo-card.estado-cortado {
+    border-left-color: #ffc107;
+}
+
+.vuelo-card.estado-aterrizaje-remolcador {
+    border-left-color: #fd7e14;
+}
+
+.vuelo-card.estado-aterrizaje-planeador {
+    border-left-color: #dc3545;
+}
+
+.vuelo-card.estado-completado {
+    border-left-color: #6c757d;
+    opacity: 0.8;
+}
+
+.estado-badge {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 50px;
+}
+
+.btn-estado {
+    margin: 2px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+}
+
+.timeline-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 0.75rem;
+}
+
+.timeline-icon.completado {
+    background-color: #28a745;
+    color: white;
+}
+
+.timeline-icon.pendiente {
+    background-color: #dee2e6;
+    color: #6c757d;
+}
+
+.matricula-highlight {
+    font-weight: bold;
+    color: #0d6efd;
+    font-size: 1.1rem;
+}
+
+.horario-badge {
+    background-color: #e9ecef;
+    color: #495057;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-family: 'Courier New', monospace;
+}
+
+
+
+/* Responsive */
+@media (max-width: 991px) {
+    .col-lg-8, .col-lg-4 {
+        margin-bottom: 20px;
+    }
+    
+    .btn-estado {
+        font-size: 0.875rem;
+        padding: 0.375rem 0.75rem;
+    }
+    
+    .btn-group .btn-group .dropdown-toggle {
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .vuelo-card .card-body {
+        padding: 1rem 0.75rem;
+    }
+    
+    .btn-estado {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .btn-group .btn-group .dropdown-toggle {
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
+    }
+    
+    .matricula-highlight {
+        font-size: 1rem;
+    }
+    
+    .d-flex.flex-wrap {
+        justify-content: center !important;
+    }
+}
+
+/* Estados de vuelo específicos */
+.estado-esperando {
+    background-color: #e3f2fd;
+    border-color: #2196f3;
+}
+
+.estado-en-vuelo {
+    background-color: #e8f5e8;
+    border-color: #4caf50;
+}
+
+.estado-proceso-aterrizaje {
+    background-color: #fff3e0;
+    border-color: #ff9800;
+}
+
+.estado-finalizado {
+    background-color: #f3e5f5;
+    border-color: #9c27b0;
+}
+
+/* Mejoras visuales para botones */
+.btn-group .btn:not(:first-child) {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Mejoras para múltiples btn-groups */
+.btn-group + .btn-group {
+    margin-left: 0.25rem;
+}
+
+/* Asegurar que los botones de estado tengan el mismo ancho */
+.btn-estado {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Mejorar el dropdown toggle */
+.btn-group .btn-group .dropdown-toggle {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-group .btn-group .dropdown-toggle::after {
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+}
+
+/* Estilo para el reloj */
+#currentTime {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Estilo para botón de configuración en header */
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline-light {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Mejorar el modal de configuración */
+.modal-lg .form-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.modal-lg .btn-group .btn {
+    font-size: 0.9rem;
+}
+
+.modal-body .form-check-label .badge {
+    font-size: 0.8rem;
+}
+
+/* Estilo para estadísticas */
+.card-body .row.text-center h4 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Hover effects para botones de estado */
+.btn-estado:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading spinner personalizado */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Color adicional para badges */
+.bg-orange {
+    background-color: #fd7e14 !important;
+}
+
+/* Estilos para comboboxes de pilotos */
+.suggestions-dropdown {
+    max-height: 200px;
+    overflow-y: auto;
+    position: absolute;
+    z-index: 1000;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #fff;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.suggestions-dropdown.show {
+    display: block;
+}
+
+.suggestion-item {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.suggestion-item:hover,
+.suggestion-item:focus {
+    background-color: #f8f9fa;
+}
+
+.suggestion-item.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.input-with-suggestions {
+    position: relative;
+}
+
+/* Estilos para el panel de configuración */
+.form-check-sm .form-check-input {
+    transform: scale(0.9);
+}
+
+.form-check-sm .form-check-label {
+    font-size: 0.875rem;
+}
+
+.btn-group input[type="radio"]:checked + label {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.form-select-sm, .btn-sm {
+    font-size: 0.875rem;
+}
+
+/* Estilos para la tabla de horarios compacta */
+.vuelo-card .table-sm td {
+    padding: 0.25rem 0.125rem;
+    vertical-align: middle;
+    font-size: 0.75rem;
+}
+
+.vuelo-card .table-sm thead td {
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 500;
+}
+
+.vuelo-card .horario-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 0.375rem;
+    white-space: nowrap;
+    display: inline-block;
+    min-width: 50px;
+}
+
+/* Responsive para la tabla de horarios */
+@media (max-width: 768px) {
+    .vuelo-card .table-sm td {
+        padding: 0.2rem 0.1rem;
+        font-size: 0.7rem;
+    }
+    
+    .vuelo-card .horario-badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.3rem;
+        min-width: 45px;
+    }
+}
+
+/* Estilos para vista en tabla */
+.table th, .table td {
+    vertical-align: middle;
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.table td {
+    font-size: 0.85rem;
+}
+
+.table-responsive {
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > td {
+    background-color: rgba(0,0,0,.02);
+}
+
+.table-hover > tbody > tr:hover > td {
+    background-color: rgba(0,0,0,.05);
+}
+
+/* Mejorar botones en vista tabla */
+.table .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Responsive para vista tabla */
+@media (max-width: 992px) {
+    .table th, .table td {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .table .btn {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+/* Estilos para tarjetas grandes */
+.vuelo-card-grande {
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.vuelo-card-grande:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.vuelo-card-grande .card-header {
+    border-radius: 15px 15px 0 0;
+    padding: 1.25rem;
+    background: linear-gradient(45deg, #007bff, #0056b3) !important;
+}
+
+.vuelo-card-grande.estado-esperando .card-header {
+    background: linear-gradient(45deg, #007bff, #0056b3) !important;
+}
+
+.vuelo-card-grande.estado-en-vuelo .card-header {
+    background: linear-gradient(45deg, #28a745, #1e7e34) !important;
+}
+
+.vuelo-card-grande.estado-proceso-aterrizaje .card-header {
+    background: linear-gradient(45deg, #ffc107, #e0a800) !important;
+    color: #212529 !important;
+}
+
+.vuelo-card-grande.estado-finalizado .card-header {
+    background: linear-gradient(45deg, #6c757d, #545b62) !important;
+}
+
+.matricula-highlight-grande {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.timeline-grande {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+}
+
+.timeline-grande .timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.timeline-grande .timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-grande .timeline-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: white;
+    border: 3px solid white;
+}
+
+.timeline-grande .timeline-content {
+    flex: 1;
+}
+
+.timeline-grande .timeline-content small {
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timeline-grande .timeline-content .fw-bold {
+    font-size: 1.1rem;
+    font-family: 'Courier New', monospace;
+    color: #495057;
+}
+
+.vuelo-card-grande .card-body {
+    padding: 1.5rem;
+}
+
+.vuelo-card-grande .card-footer {
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 15px 15px;
+}
+
+.vuelo-card-grande .badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+}
+
+/* Estados específicos para iconos de timeline */
+.timeline-grande .bg-primary {
+    background: linear-gradient(45deg, #007bff, #0056b3) !important;
+}
+
+.timeline-grande .bg-success {
+    background: linear-gradient(45deg, #28a745, #1e7e34) !important;
+}
+
+.timeline-grande .bg-warning {
+    background: linear-gradient(45deg, #ffc107, #e0a800) !important;
+    color: #212529 !important;
+}
+
+.timeline-grande .bg-info {
+    background: linear-gradient(45deg, #17a2b8, #117a8b) !important;
+}
+
+.timeline-grande .bg-danger {
+    background: linear-gradient(45deg, #dc3545, #c82333) !important;
+}
+
+.timeline-grande .bg-light {
+    background-color: #e9ecef !important;
+    color: #6c757d !important;
+    border-color: #dee2e6 !important;
+}
+
+/* Responsive para tarjetas grandes */
+@media (max-width: 1199px) {
+    .vuelo-card-grande .col-xl-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 991px) {
+    .vuelo-card-grande .col-lg-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .timeline-grande .timeline-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    
+    .vuelo-card-grande .card-body {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .vuelo-card-grande .card-header {
+        padding: 1rem;
+    }
+    
+    .matricula-highlight-grande {
+        font-size: 1.2rem;
+    }
+    
+    .timeline-grande {
+        padding: 0.75rem;
+    }
+    
+    .timeline-grande .timeline-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+        margin-right: 10px;
+    }
+    
+    .timeline-grande .timeline-content .fw-bold {
+        font-size: 1rem;
+    }
+}
+
+/* Estilos para modal de vuelo completo */
+#modalVueloCompleto .form-control-plaintext {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    font-weight: 500;
+}
+
+#modalVueloCompleto .alert-info {
+    border-left: 4px solid #0dcaf0;
+}
+
+#modalVueloCompleto input[type="time"] {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+#modalVueloCompleto .form-label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+#modalVueloCompleto .form-label i {
+    width: 16px;
+    margin-right: 0.5rem;
+}
+
+#duracionInfo {
+    border-left: 4px solid #198754;
+}
+
+#duracionInfo h6 {
+    color: #198754;
+    font-weight: 600;
+}
+
+/* Mejorar dropdown de crear vuelo */
+.dropdown-divider {
+    margin: 0.25rem 0;
+}
+
+.dropdown-item i {
+    width: 16px;
+    margin-right: 0.5rem;
+}
+
+/* Estilos para el modal de búsqueda */
+#modalBusqueda .form-control-lg {
+    font-size: 1.1rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+#modalBusqueda .form-control-lg:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    transform: translateY(-1px);
+}
+
+#modalBusqueda .btn-group {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#modalBusqueda .btn-group .btn {
+    position: relative;
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+#modalBusqueda .btn-check:checked + .btn {
+    background-color: #0d6efd;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+#modalBusqueda .btn-outline-primary:hover:not(:checked) {
+    background-color: rgba(13, 110, 253, 0.1);
+    border-color: #0d6efd;
+    transform: translateY(-1px);
+}
+
+/* Estilos para resultados de búsqueda */
+#resultadosBusqueda .card-sm {
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+#resultadosBusqueda .card-sm:hover {
+    border-color: #0d6efd;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.15);
+    transform: translateY(-1px);
+}
+
+#resultadosBusqueda .card-sm .card-body {
+    padding: 0.75rem;
+}
+
+#resultadosBusqueda .text-muted {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+#resultadosBusqueda strong {
+    color: #212529;
+    font-weight: 600;
+}
+
+#resultadosBusqueda .text-primary {
+    color: #0d6efd !important;
+    font-weight: 500;
+}
+
+#resultadosBusqueda .text-info {
+    color: #0dcaf0 !important;
+    font-weight: 500;
+}
+
+#resultadosBusqueda small {
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+/* Animaciones para alertas de búsqueda */
+#resultadosBusqueda .alert {
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    animation: fadeInUp 0.3s ease;
+}
+
+#resultadosBusqueda .alert-success {
+    background-color: rgba(25, 135, 84, 0.1);
+    border-left: 4px solid #198754;
+    color: #0f5132;
+}
+
+#resultadosBusqueda .alert-warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid #ffc107;
+    color: #664d03;
+}
+
+/* Botón limpiar búsqueda */
+#btnLimpiarBusqueda {
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+#btnLimpiarBusqueda:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* Animación para resultados */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive para modal de búsqueda */
+@media (max-width: 768px) {
+    #modalBusqueda .btn-group .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    #modalBusqueda .form-control-lg {
+        font-size: 1rem;
+        padding: 0.6rem 0.8rem;
+    }
+    
+    #resultadosBusqueda .card-sm .card-body {
+        padding: 0.5rem;
+    }
+    
+    #resultadosBusqueda .row {
+        font-size: 0.85rem;
+    }
+}
+
+/* Estilos para resaltado de vuelos */
+.vuelo-resaltado {
+    animation: resaltarVuelo 2s ease-in-out;
+    border: 3px solid #0d6efd !important;
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.6) !important;
+    transform: scale(1.02);
+    z-index: 10;
+    position: relative;
+}
+
+@keyframes resaltarVuelo {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-color: transparent;
+    }
+    15% {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(13, 110, 253, 0.8);
+        border-color: #0d6efd;
+    }
+    30% {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(13, 110, 253, 0.6);
+    }
+    85% {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(13, 110, 253, 0.6);
+        border-color: #0d6efd;
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-color: transparent;
+    }
+}
+
+/* Resaltado para tabla */
+tr.vuelo-resaltado {
+    animation: resaltarFila 2s ease-in-out;
+    border-left: 4px solid #0d6efd !important;
+    box-shadow: 0 0 15px rgba(13, 110, 253, 0.3);
+}
+
+tr.vuelo-resaltado td {
+    border-color: rgba(13, 110, 253, 0.3) !important;
+}
+
+@keyframes resaltarFila {
+    0% {
+        box-shadow: none;
+        border-left-width: 0px;
+    }
+    15% {
+        box-shadow: 0 0 20px rgba(13, 110, 253, 0.5);
+        border-left-width: 6px;
+    }
+    30% {
+        box-shadow: 0 0 15px rgba(13, 110, 253, 0.3);
+        border-left-width: 4px;
+    }
+    85% {
+        box-shadow: 0 0 15px rgba(13, 110, 253, 0.3);
+        border-left-width: 4px;
+    }
+    100% {
+        box-shadow: none;
+        border-left-width: 0px;
+    }
+}
+
+/* Hover mejorado para resultados clickeables */
+.resultado-clickeable:hover {
+    border-color: #0d6efd !important;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2) !important;
+    transform: translateY(-2px) !important;
+}
+
+.resultado-clickeable:hover .text-success {
+    color: #0d6efd !important;
+}
+
+/* Responsive para resaltado */
+@media (max-width: 768px) {
+    .vuelo-resaltado {
+        transform: scale(1.01);
+    }
+    
+    @keyframes resaltarVuelo {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-color: transparent;
+        }
+        15% {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(13, 110, 253, 0.7);
+            border-color: #0d6efd;
+        }
+        30%, 85% {
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(13, 110, 253, 0.5);
+            border-color: #0d6efd;
+        }
+        100% {
+            transform: scale(1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-color: transparent;
+        }
+    }
+}
